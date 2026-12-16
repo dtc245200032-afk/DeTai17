@@ -1,0 +1,41 @@
+### Dùng với extension "REST Client" (VS Code) hoặc Visual Studio. Api chạy ở cổng 5000.
+@host = http://localhost:5000
+
+### 1. Tạo chuyến (hợp lệ) -> 201, status Requested
+POST {{host}}/trips
+Content-Type: application/json
+
+{ "passengerId": 1, "pickup": "Bến Thành", "dropoff": "Sân bay Tân Sơn Nhất" }
+
+### Tạo chuyến thiếu điểm đến -> 400
+POST {{host}}/trips
+Content-Type: application/json
+
+{ "passengerId": 1, "pickup": "Bến Thành", "dropoff": " " }
+
+### 2. Chi tiết chuyến -> 200 / 404
+GET {{host}}/trips/1
+
+### 3. Lịch sử chuyến của hành khách 1
+GET {{host}}/users/1/trips
+
+### 4. Bắt đầu chuyến (chỉ hợp lệ khi đã Matched) -> 200 / 409
+PATCH {{host}}/trips/1/status
+Content-Type: application/json
+
+{ "status": "InProgress" }
+
+### Hoàn thành chuyến
+PATCH {{host}}/trips/1/status
+Content-Type: application/json
+
+{ "status": "Completed" }
+
+### Huỷ chuyến
+PATCH {{host}}/trips/1/status
+Content-Type: application/json
+
+{ "status": "Cancelled" }
+
+### 5. Tài xế khả dụng
+GET {{host}}/drivers/available
